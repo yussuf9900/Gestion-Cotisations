@@ -138,7 +138,7 @@
         </div>
       <?php endif; ?>
       
-      <a href="index.php?controller=auth&action=logout" class="flex items-center gap-3 px-4 py-2 text-rose-400 hover:text-rose-300 transition-colors cursor-pointer text-sm font-semibold">
+      <a href="logout" class="flex items-center gap-3 px-4 py-2 text-rose-400 hover:text-rose-300 transition-colors cursor-pointer text-sm font-semibold">
         <i class="fa-solid fa-right-from-bracket text-lg"></i>
         <span>Déconnexion</span>
       </a>
