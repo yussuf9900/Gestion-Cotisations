@@ -66,7 +66,10 @@
       <div class="w-9 h-9 bg-gradient-to-tr from-emerald-500 to-blue-600 rounded-lg flex items-center justify-center">
         <i class="fa-solid fa-vault text-white text-base"></i>
       </div>
-      <span class="text-xl font-bold tracking-tight text-white">Coti<span class="text-emerald-400">Pro</span></span>
+      <div class="flex flex-col">
+        <span class="text-base font-bold tracking-tight text-white leading-none">Coti<span class="text-emerald-400">Pro</span></span>
+        <span class="text-[9px] text-slate-500 font-semibold tracking-wide mt-1">Sonatel Academy</span>
+      </div>
       <span class="ml-auto text-[10px] bg-white/10 text-slate-300 border border-white/20 px-1.5 py-0.5 rounded font-extrabold uppercase">
         <?= htmlspecialchars($user['role'] === 'gerant' ? 'Gérant' : ($user['role'] === 'coach' ? 'Coach' : 'Apprenant')) ?>
       </span>
@@ -168,7 +171,7 @@
           </span>
         <?php elseif ($user['role'] === 'apprenant'): ?>
           <div class="hidden sm:flex items-center gap-3 text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
-            <span>Classe: <strong class="text-slate-800"><?= htmlspecialchars($student['class'] ?? 'L2 Info') ?></strong></span>
+            <span>Classe: <strong class="text-slate-800"><?= htmlspecialchars($student['class'] ?? 'Dev Web Mobile') ?></strong></span>
             <span class="text-slate-300">|</span>
             <span>Matricule: <strong class="text-slate-800"><?= htmlspecialchars($user['matricule']) ?></strong></span>
           </div>
