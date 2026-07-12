@@ -81,7 +81,7 @@
   <div class="mt-8 sm:mx-auto sm:w-full sm:max-w-lg z-10 px-4">
     <div class="glass-panel bg-brand-card py-8 px-6 shadow-2xl rounded-2xl sm:px-10">
       
-      <form id="loginForm" method="POST" action="login" class="space-y-6">
+      <form id="loginForm" method="POST" action="<?= BASE_URL ?>/login" class="space-y-6">
         <!-- Champ Identifiant -->
         <div>
           <label for="identifier" class="block text-sm font-semibold text-slate-300">Matricule ou Adresse Email</label>

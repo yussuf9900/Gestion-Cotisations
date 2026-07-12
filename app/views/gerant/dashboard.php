@@ -210,7 +210,7 @@
               </td>
               <td class="py-4 px-6 text-right space-x-2">
                 <button onclick="alert('Édition de l\'apprenant: <?= htmlspecialchars($s['name']) ?>')" class="text-slate-400 hover:text-slate-600 text-sm transition-colors"><i class="fa-solid fa-pen-to-square"></i></button>
-                <a href="gerant/apprenants/delete?id=<?= $s['id'] ?>" onclick="return confirm('Voulez-vous vraiment retirer cet apprenant ?')" class="text-slate-400 hover:text-rose-600 text-sm transition-colors">
+                <a href="<?= BASE_URL ?>/gerant/apprenants/delete?id=<?= $s['id'] ?>" onclick="return confirm('Voulez-vous vraiment retirer cet apprenant ?')" class="text-slate-400 hover:text-rose-600 text-sm transition-colors">
                   <i class="fa-solid fa-trash-can"></i>
                 </a>
               </td>
@@ -466,7 +466,7 @@
         <i class="fa-solid fa-xmark text-lg"></i>
       </button>
     </div>
-    <form id="addStudentForm" method="POST" action="gerant/apprenants/create" class="p-6 space-y-4">
+    <form id="addStudentForm" method="POST" action="<?= BASE_URL ?>/gerant/apprenants/create" class="p-6 space-y-4">
       <div>
         <label for="new-student-name" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Nom complet</label>
         <input type="text" name="name" id="new-student-name" required placeholder="Ex: Amadou Diallo"
@@ -503,7 +503,7 @@
         <i class="fa-solid fa-xmark text-lg"></i>
       </button>
     </div>
-    <form id="addCampaignForm" method="POST" action="gerant/campagnes/create" class="p-6 space-y-4">
+    <form id="addCampaignForm" method="POST" action="<?= BASE_URL ?>/gerant/campagnes/create" class="p-6 space-y-4">
       <div>
         <label for="new-camp-name" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Nom de l'initiative</label>
         <input type="text" name="name" id="new-camp-name" required placeholder="Ex: Solidarité Décès Parent"
@@ -630,7 +630,7 @@
     
     if (!studentId || !amount) return;
 
-    fetch('gerant/paiements/create', {
+    fetch('<?= BASE_URL ?>/gerant/paiements/create', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
@@ -693,7 +693,7 @@
   function confirmPayment() {
     if (!tempPayment) return;
 
-    fetch('gerant/paiements/create', {
+    fetch('<?= BASE_URL ?>/gerant/paiements/create', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
@@ -710,7 +710,7 @@
     .then(data => {
         if (data.success) {
             alert('Paiement enregistré et ventilé avec succès dans la session !');
-            window.location.href = 'gerant/dashboard?tab=payments';
+            window.location.href = '<?= BASE_URL ?>/gerant/dashboard?tab=payments';
         } else {
             alert(data.message || 'Erreur lors de la validation');
         }

@@ -11,6 +11,13 @@ if (session_status() === PHP_SESSION_NONE) {
 // Définir la constante du répertoire racine du projet
 define('ROOT_PATH', dirname(__DIR__));
 
+// Résoudre le sous-dossier de base pour les URLs propres (ex: /Tontine)
+$scriptName = $_SERVER['SCRIPT_NAME'] ?? '';
+$baseDir = dirname($scriptName); // /Tontine/public ou /public
+$projectRoot = str_replace('/public', '', $baseDir); // /Tontine
+$projectRootClean = ($projectRoot === '/' || $projectRoot === '\\' ? '' : $projectRoot);
+define('BASE_URL', $projectRootClean);
+
 // Charger les données de session initiales
 require_once ROOT_PATH . '/app/core/init_session.php';
 init_session_data();
