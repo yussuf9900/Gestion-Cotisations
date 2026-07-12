@@ -62,6 +62,15 @@ function create_student(array $data): array {
 
     $_SESSION['students'][$nextId] = $newStudent;
 
+    // Enregistrer le compte de connexion associé de l'élève
+    $passwordText = !empty($data['password']) ? $data['password'] : 'apprenant123';
+    $_SESSION['users'][$newStudent['matricule']] = [
+        'name' => $newStudent['name'],
+        'matricule' => $newStudent['matricule'],
+        'role' => 'apprenant',
+        'password' => password_hash($passwordText, PASSWORD_DEFAULT)
+    ];
+
     // Recalculer le total des retards cumulés dans la session
     recalculer_bilan_global();
 
@@ -88,7 +97,16 @@ function delete_student_by_id(int $id): bool {
         return false;
     }
     
+    $student = $_SESSION['students'][$id];
+    $matricule = $student['matricule'];
+    
     unset($_SESSION['students'][$id]);
+    
+    // Supprimer aussi le compte de connexion associé
+    if (isset($_SESSION['users'][$matricule])) {
+        unset($_SESSION['users'][$matricule]);
+    }
+    
     recalculer_bilan_global();
     return true;
 }
