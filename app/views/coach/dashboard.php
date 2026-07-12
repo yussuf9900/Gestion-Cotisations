@@ -65,26 +65,26 @@
       <h3 class="text-base font-bold text-slate-800">Évolution de la Collecte Financière (Audit)</h3>
       <div class="h-64 flex items-end justify-between relative border-b border-l border-slate-100 pt-6 px-4">
         <div class="absolute inset-0 flex flex-col justify-between pointer-events-none opacity-40 text-[10px] text-slate-400 select-none">
-          <div class="border-b border-slate-100 w-full text-right pb-1">1.5M CFA</div>
-          <div class="border-b border-slate-100 w-full text-right pb-1">1.0M CFA</div>
-          <div class="border-b border-slate-100 w-full text-right pb-1">500k CFA</div>
+          <div class="border-b border-slate-100 w-full text-right pb-1">30k FCFA</div>
+          <div class="border-b border-slate-100 w-full text-right pb-1">20k FCFA</div>
+          <div class="border-b border-slate-100 w-full text-right pb-1">10k FCFA</div>
           <div></div>
         </div>
 
         <div class="w-12 flex flex-col items-center gap-2 relative z-10">
-          <div class="bg-slate-200 hover:bg-slate-300 w-full rounded-t-lg transition-all" style="height: 80px;" title="Août - 400 000 CFA"></div>
+          <div class="bg-slate-200 hover:bg-slate-300 w-full rounded-t-lg transition-all" style="height: 80px;" title="Août - 8 000 FCFA"></div>
           <span class="text-[10px] font-bold text-slate-500">Août</span>
         </div>
         <div class="w-12 flex flex-col items-center gap-2 relative z-10">
-          <div class="bg-slate-200 hover:bg-slate-300 w-full rounded-t-lg transition-all" style="height: 120px;" title="Septembre - 600 000 CFA"></div>
+          <div class="bg-slate-200 hover:bg-slate-300 w-full rounded-t-lg transition-all" style="height: 120px;" title="Septembre - 12 000 FCFA"></div>
           <span class="text-[10px] font-bold text-slate-500">Sept</span>
         </div>
         <div class="w-12 flex flex-col items-center gap-2 relative z-10">
-          <div class="bg-purple-400 hover:bg-purple-500 w-full rounded-t-lg transition-all" style="height: 190px;" title="Octobre - 950 000 CFA"></div>
+          <div class="bg-purple-400 hover:bg-purple-500 w-full rounded-t-lg transition-all" style="height: 190px;" title="Octobre - 19 000 FCFA"></div>
           <span class="text-[10px] font-bold text-purple-600">Oct</span>
         </div>
         <div class="w-12 flex flex-col items-center gap-2 relative z-10">
-          <div class="bg-slate-300 hover:bg-slate-400 w-full rounded-t-lg transition-all" style="height: 230px;" title="Novembre - 1 425 000 CFA"></div>
+          <div class="bg-slate-300 hover:bg-slate-400 w-full rounded-t-lg transition-all" style="height: 230px;" title="Novembre - 28 500 FCFA"></div>
           <span class="text-[10px] font-bold text-slate-500">Nov (Enc.)</span>
         </div>
       </div>

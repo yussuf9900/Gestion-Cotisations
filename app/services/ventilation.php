@@ -23,11 +23,11 @@ function ventiler_paiement(int $id_apprenant, int $montant, bool $sauvegarder = 
     // Nous passons en revue les semaines 1 à 40
     for ($w = 1; $w <= 40; $w++) {
         if ($weeks[$w] === 'unpaid') {
-            if ($montantRestant >= 5000) {
+            if ($montantRestant >= 100) {
                 $allocations[] = [
                     'target' => "Semaine " . $w,
-                    'dueBefore' => "5 000 CFA",
-                    'allocated' => "5 000 CFA",
+                    'dueBefore' => "100 FCFA",
+                    'allocated' => "100 FCFA",
                     'status' => "Payé"
                 ];
                 
@@ -35,8 +35,8 @@ function ventiler_paiement(int $id_apprenant, int $montant, bool $sauvegarder = 
                     $weeks[$w] = 'paid';
                 }
                 
-                $montantRestant -= 5000;
-                $totalAlloue += 5000;
+                $montantRestant -= 100;
+                $totalAlloue += 100;
             } else {
                 // Reliquat insuffisant pour payer une semaine entière
                 break;
@@ -65,7 +65,7 @@ function ventiler_paiement(int $id_apprenant, int $montant, bool $sauvegarder = 
         $nouveauRetard = 0;
         for ($w = 1; $w <= 30; $w++) {
             if ($weeks[$w] === 'unpaid') {
-                $nouveauRetard += 5000;
+                $nouveauRetard += 100;
             }
         }
         $student['due'] = $nouveauRetard;

@@ -72,11 +72,11 @@
           
           if ($wStatus === 'paid') {
               $color = 'bg-emerald-500';
-              $tooltipText = "Semaine {$w} : Payé (5 000 CFA)";
+              $tooltipText = "Semaine {$w} : Payé (100 FCFA)";
           } elseif ($w <= 30 && $wStatus === 'unpaid') {
               // Semaine échue (retard)
               $color = 'bg-rose-500';
-              $tooltipText = "Semaine {$w} : En retard (5 000 CFA)";
+              $tooltipText = "Semaine {$w} : En retard (100 FCFA)";
           }
         ?>
           <div class="<?= $color ?> rounded-md hover:scale-110 transition-transform cursor-pointer relative group" title="<?= $tooltipText ?>">

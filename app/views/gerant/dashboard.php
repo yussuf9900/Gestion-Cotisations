@@ -93,7 +93,7 @@
                 <td class="py-3 text-rose-600 font-bold"><?= number_format($s['due']) ?> CFA</td>
                 <td class="py-3 text-xs">
                   <span class="bg-rose-50 text-rose-600 border border-rose-100 font-semibold px-2 py-0.5 rounded-full">
-                    <?= ceil($s['due'] / 5000) ?> sem
+                    <?= ceil($s['due'] / 100) ?> sem
                   </span>
                 </td>
                 <td class="py-3 text-right">
@@ -248,7 +248,7 @@
         <!-- Montant -->
         <div>
           <label for="payment-amount" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Montant du versement (CFA)</label>
-          <input type="number" id="payment-amount" required min="500" step="500" placeholder="Ex: 15000"
+          <input type="number" id="payment-amount" required min="100" step="100" placeholder="Ex: 300"
             class="w-full px-3 py-3 border border-slate-200 rounded-xl bg-slate-50 text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm transition-all duration-150">
         </div>
 

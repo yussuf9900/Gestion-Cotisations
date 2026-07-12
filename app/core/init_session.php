@@ -15,7 +15,7 @@ function init_session_data(): void {
             'password' => password_hash('gerant123', PASSWORD_DEFAULT)
         ],
         'COA-2026-0002' => [
-            'name' => 'Birane Baila Wane',
+            'name' => 'Birane Baila WANE',
             'matricule' => 'COA-2026-0002',
             'role' => 'coach',
             'password' => password_hash('coach123', PASSWORD_DEFAULT)
@@ -48,7 +48,7 @@ function init_session_data(): void {
             'name' => 'Amadou Diallo',
             'matricule' => 'APP-2026-0142',
             'class' => 'Dev Web Mobile',
-            'paid' => 150000,
+            'paid' => 3000,
             'due' => 0,
             'status' => 'À jour',
             'weeks' => array_merge(
@@ -61,8 +61,8 @@ function init_session_data(): void {
             'name' => 'Fatou Ba',
             'matricule' => 'APP-2026-0188',
             'class' => 'Dev Web Mobile',
-            'paid' => 50000,
-            'due' => 100000,
+            'paid' => 1000,
+            'due' => 2000,
             'status' => 'En retard',
             'weeks' => array_merge(
                 array_fill(1, 10, 'paid'),
@@ -75,7 +75,7 @@ function init_session_data(): void {
             'name' => 'Cheikh Ndiaye',
             'matricule' => 'APP-2026-0201',
             'class' => 'Dev Web Mobile',
-            'paid' => 150000,
+            'paid' => 3000,
             'due' => 0,
             'status' => 'À jour',
             'weeks' => array_merge(
@@ -153,8 +153,8 @@ function init_session_data(): void {
             'id' => 1,
             'date' => date('d M Y', strtotime('-10 minutes')),
             'student' => 'Amadou Diallo',
-            'amount' => 15000,
-            'split' => 'Semaine 28 (5k), Semaine 29 (5k), Semaine 30 (5k)',
+            'amount' => 300,
+            'split' => 'Semaine 28 (100 FCFA), Semaine 29 (100 FCFA), Semaine 30 (100 FCFA)',
             'mode' => 'Espèces',
             'type' => 'payment',
             'title' => 'Amadou Diallo',
@@ -167,8 +167,8 @@ function init_session_data(): void {
             'id' => 2,
             'date' => date('d M Y', strtotime('-45 minutes')),
             'student' => 'Cheikh Ndiaye',
-            'amount' => 20000,
-            'split' => 'Semaine 27 à 30 (5k x 4)',
+            'amount' => 400,
+            'split' => 'Semaine 27 à 30 (100 FCFA x 4)',
             'mode' => 'Wave',
             'type' => 'payment',
             'title' => 'Cheikh Ndiaye',
@@ -181,8 +181,8 @@ function init_session_data(): void {
             'id' => 3,
             'date' => date('d M Y', strtotime('-2 hours')),
             'student' => 'Boubacar Barry',
-            'amount' => 10000,
-            'split' => 'Semaine 29 (5k), Semaine 30 (5k)',
+            'amount' => 200,
+            'split' => 'Semaine 29 (100 FCFA), Semaine 30 (100 FCFA)',
             'mode' => 'Orange Money',
             'type' => 'payment',
             'title' => 'Boubacar Barry',
@@ -194,8 +194,8 @@ function init_session_data(): void {
     ];
 
     // 5. Caisse globale et Retards cumulés de la classe
-    $_SESSION['caisse'] = 350000;
-    $_SESSION['retards'] = 100000;
+    $_SESSION['caisse'] = 7000;
+    $_SESSION['retards'] = 2000;
 
     $_SESSION['initialized'] = true;
 }

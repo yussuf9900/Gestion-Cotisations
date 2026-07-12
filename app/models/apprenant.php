@@ -39,7 +39,7 @@ function create_student(array $data): array {
     $nextId = empty($students) ? 1 : max(array_keys($students)) + 1;
     
     // Initialiser 40 semaines de cotisations
-    // Par défaut, l'apprenant rejoint avec un retard de 3 semaines (semaines 28, 29, 30 à 5000 CFA la semaine)
+    // Par défaut, l'apprenant rejoint avec un retard de 3 semaines (semaines 28, 29, 30 à 100 FCFA la semaine)
     $weeks = [];
     for ($w = 1; $w <= 40; $w++) {
         if ($w < 28) {
@@ -54,8 +54,8 @@ function create_student(array $data): array {
         'name' => htmlspecialchars($data['name']),
         'matricule' => htmlspecialchars($data['matricule']),
         'class' => htmlspecialchars($data['class']),
-        'paid' => 135000, // 27 semaines payées x 5000 CFA
-        'due' => 15000,   // 3 semaines de retard en cours (28, 29, 30) x 5000 CFA
+        'paid' => 2700, // 27 semaines payées x 100 FCFA
+        'due' => 300,   // 3 semaines de retard en cours (28, 29, 30) x 100 FCFA
         'status' => 'En retard',
         'weeks' => $weeks
     ];
