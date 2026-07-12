@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr" class="h-full bg-slate-50">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,12 +8,14 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
+
   <script>
     tailwind.config = {
       theme: {
@@ -37,57 +40,69 @@
       color: #8B5CF6;
       border-right: 4px solid #8B5CF6;
     }
+
     .custom-scrollbar::-webkit-scrollbar {
       width: 6px;
       height: 6px;
     }
+
     .custom-scrollbar::-webkit-scrollbar-track {
       background: transparent;
     }
+
     .custom-scrollbar::-webkit-scrollbar-thumb {
       background: #CBD5E1;
       border-radius: 4px;
     }
+
     .custom-scrollbar::-webkit-scrollbar-thumb:hover {
       background: #94A3B8;
     }
   </style>
 </head>
+
 <body class="h-full flex overflow-hidden">
 
   <!-- Mobile Sidebar Overlay -->
-  <div id="sidebarOverlay" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/40 z-20 hidden backdrop-blur-sm lg:hidden"></div>
+  <div id="sidebarOverlay" onclick="toggleSidebar()"
+    class="fixed inset-0 bg-slate-900/40 z-20 hidden backdrop-blur-sm lg:hidden"></div>
 
   <!-- Sidebar -->
-  <aside id="sidebar" class="fixed inset-y-0 left-0 w-64 bg-brand-sidebar text-slate-400 flex flex-col z-30 transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-300 ease-in-out border-r border-slate-800">
+  <aside id="sidebar"
+    class="fixed inset-y-0 left-0 w-64 bg-brand-sidebar text-slate-400 flex flex-col z-30 transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-300 ease-in-out border-r border-slate-800">
     <!-- Sidebar Header -->
     <div class="h-16 flex items-center px-6 gap-3 border-b border-slate-800">
       <div class="w-9 h-9 bg-gradient-to-tr from-purple-500 to-blue-600 rounded-lg flex items-center justify-center">
         <i class="fa-solid fa-vault text-white text-base"></i>
       </div>
       <span class="text-xl font-bold tracking-tight text-white">Coti<span class="text-purple-400">Pro</span></span>
-      <span class="ml-auto text-[10px] bg-purple-500/10 text-purple-400 border border-purple-500/20 px-1.5 py-0.5 rounded font-extrabold uppercase">Coach</span>
+      <span
+        class="ml-auto text-[10px] bg-purple-500/10 text-purple-400 border border-purple-500/20 px-1.5 py-0.5 rounded font-extrabold uppercase">Coach</span>
     </div>
 
     <!-- Navigation Menu -->
     <nav class="flex-1 px-4 py-6 space-y-1 overflow-y-auto custom-scrollbar">
-      
-      <button onclick="switchTab('dashboard')" id="btn-dashboard" class="sidebar-link active w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-semibold transition-all duration-150 text-left">
+
+      <button onclick="switchTab('dashboard')" id="btn-dashboard"
+        class="sidebar-link active w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-semibold transition-all duration-150 text-left">
         <i class="fa-solid fa-chart-pie text-lg"></i>
         <span>Vue d'Audit</span>
       </button>
 
-      <button onclick="switchTab('students')" id="btn-students" class="sidebar-link w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-semibold transition-all duration-150 text-left">
+      <button onclick="switchTab('students')" id="btn-students"
+        class="sidebar-link w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-semibold transition-all duration-150 text-left">
         <i class="fa-solid fa-user-graduate text-lg"></i>
         <span>Annuaire d'Audit</span>
       </button>
 
-      <button onclick="switchTab('ventilations')" id="btn-ventilations" class="sidebar-link w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-semibold transition-all duration-150 text-left">
+      <button onclick="switchTab('ventilations')" id="btn-ventilations"
+        class="sidebar-link w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-semibold transition-all duration-150 text-left">
         <i class="fa-solid fa-receipt text-lg"></i>
         <span>Ventilations Globales</span>
       </button>
 
-      <button onclick="switchTab('campaigns')" id="btn-campaigns" class="sidebar-link w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-semibold transition-all duration-150 text-left">
+      <button onclick="switchTab('campaigns')" id="btn-campaigns"
+        class="sidebar-link w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-semibold transition-all duration-150 text-left">
         <i class="fa-solid fa-hand-holding-dollar text-lg"></i>
         <span>Suivi des Campagnes</span>
       </button>
@@ -96,11 +111,13 @@
 
     <!-- Sidebar Footer -->
     <div class="p-4 border-t border-slate-800 space-y-2">
-      <div class="flex items-center gap-3 px-4 py-2 text-slate-400 hover:text-white transition-colors cursor-pointer text-sm font-semibold">
+      <div
+        class="flex items-center gap-3 px-4 py-2 text-slate-400 hover:text-white transition-colors cursor-pointer text-sm font-semibold">
         <i class="fa-solid fa-file-contract text-lg"></i>
         <span>Rapports d'Audit</span>
       </div>
-      <a href="index.html" class="flex items-center gap-3 px-4 py-2 text-rose-400 hover:text-rose-300 transition-colors cursor-pointer text-sm font-semibold">
+      <a href="index.html"
+        class="flex items-center gap-3 px-4 py-2 text-rose-400 hover:text-rose-300 transition-colors cursor-pointer text-sm font-semibold">
         <i class="fa-solid fa-right-from-bracket text-lg"></i>
         <span>Déconnexion</span>
       </a>
@@ -123,7 +140,8 @@
       <!-- User Panel -->
       <div class="flex items-center gap-4">
         <!-- Audit State Label -->
-        <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 bg-amber-50 text-amber-700 border border-amber-200 text-xs font-bold rounded-full">
+        <span
+          class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 bg-amber-50 text-amber-700 border border-amber-200 text-xs font-bold rounded-full">
           <span class="w-1.5 h-1.5 bg-amber-500 rounded-full animate-pulse"></span>
           Mode Lecture Seule / Audit
         </span>
@@ -131,10 +149,11 @@
         <!-- Profil Info -->
         <div class="flex items-center gap-3">
           <div class="hidden md:block text-right">
-            <p class="text-xs font-bold text-slate-900">Dr. Abdoulaye Diallo</p>
+            <p class="text-xs font-bold text-slate-900">Birane Baila WANE</p>
             <p class="text-[10px] font-semibold text-purple-500 uppercase">Coach Superviseur</p>
           </div>
-          <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=256&h=256" alt="Avatar" class="w-10 h-10 rounded-full border-2 border-purple-500/20 object-cover">
+          <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=256&h=256"
+            alt="Avatar" class="w-10 h-10 rounded-full border-2 border-purple-500/20 object-cover">
         </div>
       </div>
     </header>
@@ -144,22 +163,25 @@
 
       <!-- ==================== TAB: DASHBOARD ==================== -->
       <section id="tab-dashboard-content" class="tab-content space-y-6">
-        
+
         <!-- Summary Cards -->
         <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
-          
+
           <!-- Indicateur: Total Fonds -->
-          <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm border-t-4 border-t-purple-500 relative overflow-hidden">
+          <div
+            class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm border-t-4 border-t-purple-500 relative overflow-hidden">
             <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Total Fonds Récoltés</span>
             <div class="flex items-baseline gap-2 mt-4">
               <span class="text-3xl font-extrabold text-slate-900">1 425 000</span>
               <span class="text-sm font-semibold text-slate-500">CFA</span>
             </div>
-            <p class="text-xs text-slate-400 mt-2"><span class="text-purple-500 font-semibold"><i class="fa-solid fa-arrow-trend-up"></i> +18.4%</span> vs mois dernier</p>
+            <p class="text-xs text-slate-400 mt-2"><span class="text-purple-500 font-semibold"><i
+                  class="fa-solid fa-arrow-trend-up"></i> +18.4%</span> vs mois dernier</p>
           </div>
 
           <!-- Indicateur: Taux de Recouvrement -->
-          <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm border-t-4 border-t-emerald-500 relative overflow-hidden">
+          <div
+            class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm border-t-4 border-t-emerald-500 relative overflow-hidden">
             <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Taux de Recouvrement</span>
             <div class="flex items-baseline gap-2 mt-4">
               <span class="text-3xl font-extrabold text-slate-900">92.1%</span>
@@ -171,7 +193,8 @@
           </div>
 
           <!-- Indicateur: Taux de Retard -->
-          <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm border-t-4 border-t-rose-500 relative overflow-hidden">
+          <div
+            class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm border-t-4 border-t-rose-500 relative overflow-hidden">
             <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Taux de Retardataires</span>
             <div class="flex items-baseline gap-2 mt-4">
               <span class="text-3xl font-extrabold text-slate-900">7.9%</span>
@@ -183,26 +206,29 @@
           </div>
 
           <!-- Indicateur: Campagnes Clôturées vs Actives -->
-          <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm border-t-4 border-t-blue-500 relative overflow-hidden">
+          <div
+            class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm border-t-4 border-t-blue-500 relative overflow-hidden">
             <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Campagnes Globales</span>
             <div class="flex items-baseline gap-2 mt-4">
               <span class="text-3xl font-extrabold text-slate-900">7</span>
               <span class="text-sm font-semibold text-slate-500">Initiatives</span>
             </div>
-            <p class="text-xs text-slate-400 mt-2"><span class="text-blue-500 font-semibold">2 Actives</span> / <span class="text-slate-500 font-semibold">5 Clôturées</span></p>
+            <p class="text-xs text-slate-400 mt-2"><span class="text-blue-500 font-semibold">2 Actives</span> / <span
+                class="text-slate-500 font-semibold">5 Clôturées</span></p>
           </div>
 
         </div>
 
         <!-- Charts Section (SVG Graphic Visualizations) -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          
+
           <!-- Recouvrement Hebdomadaire Graph -->
           <div class="bg-white border border-slate-200 rounded-2xl shadow-sm p-6 lg:col-span-2 space-y-4">
             <h3 class="text-base font-bold text-slate-800">Évolution de la Collecte Financière (Audit)</h3>
             <div class="h-64 flex items-end justify-between relative border-b border-l border-slate-100 pt-6 px-4">
               <!-- Visual grid lines -->
-              <div class="absolute inset-0 flex flex-col justify-between pointer-events-none opacity-40 text-[10px] text-slate-400 select-none">
+              <div
+                class="absolute inset-0 flex flex-col justify-between pointer-events-none opacity-40 text-[10px] text-slate-400 select-none">
                 <div class="border-b border-slate-100 w-full text-right pb-1">1.5M CFA</div>
                 <div class="border-b border-slate-100 w-full text-right pb-1">1.0M CFA</div>
                 <div class="border-b border-slate-100 w-full text-right pb-1">500k CFA</div>
@@ -211,22 +237,26 @@
 
               <!-- Bar 1 -->
               <div class="w-12 flex flex-col items-center gap-2 relative z-10">
-                <div class="bg-slate-200 hover:bg-slate-300 w-full rounded-t-lg transition-all" style="height: 80px;" title="Août - 400,000 CFA"></div>
+                <div class="bg-slate-200 hover:bg-slate-300 w-full rounded-t-lg transition-all" style="height: 80px;"
+                  title="Août - 400,000 CFA"></div>
                 <span class="text-[10px] font-bold text-slate-500">Août</span>
               </div>
               <!-- Bar 2 -->
               <div class="w-12 flex flex-col items-center gap-2 relative z-10">
-                <div class="bg-slate-200 hover:bg-slate-300 w-full rounded-t-lg transition-all" style="height: 120px;" title="Septembre - 600,000 CFA"></div>
+                <div class="bg-slate-200 hover:bg-slate-300 w-full rounded-t-lg transition-all" style="height: 120px;"
+                  title="Septembre - 600,000 CFA"></div>
                 <span class="text-[10px] font-bold text-slate-500">Sept</span>
               </div>
               <!-- Bar 3 -->
               <div class="w-12 flex flex-col items-center gap-2 relative z-10">
-                <div class="bg-purple-400 hover:bg-purple-500 w-full rounded-t-lg transition-all" style="height: 190px;" title="Octobre - 950,000 CFA"></div>
+                <div class="bg-purple-400 hover:bg-purple-500 w-full rounded-t-lg transition-all" style="height: 190px;"
+                  title="Octobre - 950,000 CFA"></div>
                 <span class="text-[10px] font-bold text-purple-600">Oct</span>
               </div>
               <!-- Bar 4 (Current) -->
               <div class="w-12 flex flex-col items-center gap-2 relative z-10">
-                <div class="bg-slate-300 hover:bg-slate-400 w-full rounded-t-lg transition-all animate-pulse" style="height: 230px;" title="Novembre - 1,425,000 CFA"></div>
+                <div class="bg-slate-300 hover:bg-slate-400 w-full rounded-t-lg transition-all animate-pulse"
+                  style="height: 230px;" title="Novembre - 1,425,000 CFA"></div>
                 <span class="text-[10px] font-bold text-slate-500">Nov (Enc.)</span>
               </div>
             </div>
@@ -235,16 +265,19 @@
           <!-- Type Distribution Pie Audit -->
           <div class="bg-white border border-slate-200 rounded-2xl shadow-sm p-6 space-y-4">
             <h3 class="text-base font-bold text-slate-800">Ventilation par Catégorie</h3>
-            
+
             <div class="flex justify-center items-center py-4">
               <!-- Visual Mock Donut Chart via SVG -->
               <svg class="w-36 h-36 transform -rotate-90">
                 <!-- Circle 1 (Hebdomadaire) - 70% -->
-                <circle cx="72" cy="72" r="54" fill="transparent" stroke="#8B5CF6" stroke-width="20" stroke-dasharray="339" stroke-dashoffset="101" />
+                <circle cx="72" cy="72" r="54" fill="transparent" stroke="#8B5CF6" stroke-width="20"
+                  stroke-dasharray="339" stroke-dashoffset="101" />
                 <!-- Circle 2 (Cas Social) - 20% -->
-                <circle cx="72" cy="72" r="54" fill="transparent" stroke="#10B981" stroke-width="20" stroke-dasharray="339" stroke-dashoffset="305" />
+                <circle cx="72" cy="72" r="54" fill="transparent" stroke="#10B981" stroke-width="20"
+                  stroke-dasharray="339" stroke-dashoffset="305" />
                 <!-- Circle 3 (Anniversaire) - 10% -->
-                <circle cx="72" cy="72" r="54" fill="transparent" stroke="#3B82F6" stroke-width="20" stroke-dasharray="339" stroke-dashoffset="339" />
+                <circle cx="72" cy="72" r="54" fill="transparent" stroke="#3B82F6" stroke-width="20"
+                  stroke-dasharray="339" stroke-dashoffset="339" />
               </svg>
             </div>
 
@@ -272,11 +305,14 @@
           <h3 class="text-base font-bold text-slate-800">Alertes Financières (Audit en cours)</h3>
           <div class="divide-y divide-slate-100">
             <div class="py-3 flex justify-between items-center text-xs">
-              <span class="font-bold text-slate-800"><i class="fa-solid fa-circle-exclamation text-rose-500 mr-2"></i>Retards non acquittés - Classe L2 Info</span>
+              <span class="font-bold text-slate-800"><i
+                  class="fa-solid fa-circle-exclamation text-rose-500 mr-2"></i>Retards non acquittés - Classe L2
+                Info</span>
               <span class="text-slate-400">Total : 8 apprenants</span>
             </div>
             <div class="py-3 flex justify-between items-center text-xs">
-              <span class="font-bold text-slate-800"><i class="fa-solid fa-triangle-exclamation text-amber-500 mr-2"></i>Date Limite Dépassée</span>
+              <span class="font-bold text-slate-800"><i
+                  class="fa-solid fa-triangle-exclamation text-amber-500 mr-2"></i>Date Limite Dépassée</span>
               <span class="text-slate-400">Semaine 15 clôturée avec 4 impayés restants</span>
             </div>
           </div>
@@ -290,13 +326,14 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <h3 class="text-lg font-bold text-slate-800">Annuaire de la Classe (Lecture Seule)</h3>
-              <p class="text-xs text-slate-500 mt-1">Consultez les états financiers et le taux d'avancement de chaque élève.</p>
+              <p class="text-xs text-slate-500 mt-1">Consultez les états financiers et le taux d'avancement de chaque
+                élève.</p>
             </div>
             <div class="relative w-full sm:w-64">
               <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
                 <i class="fa-solid fa-magnifying-glass text-xs"></i>
               </span>
-              <input type="text" id="search-student" oninput="filterStudents()" placeholder="Filtrer par nom..." 
+              <input type="text" id="search-student" oninput="filterStudents()" placeholder="Filtrer par nom..."
                 class="w-full pl-9 pr-3 py-2 border border-slate-200 rounded-xl bg-slate-50 text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:bg-white text-xs">
             </div>
           </div>
@@ -304,7 +341,8 @@
           <div class="overflow-x-auto custom-scrollbar border border-slate-100 rounded-xl">
             <table class="w-full text-left border-collapse">
               <thead>
-                <tr class="bg-slate-50 border-b border-slate-100 text-xs font-bold text-slate-500 uppercase tracking-wider">
+                <tr
+                  class="bg-slate-50 border-b border-slate-100 text-xs font-bold text-slate-500 uppercase tracking-wider">
                   <th class="py-4 px-6">Apprenant</th>
                   <th class="py-4 px-6">Matricule</th>
                   <th class="py-4 px-6">Classe</th>
@@ -334,7 +372,7 @@
               <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
                 <i class="fa-solid fa-magnifying-glass text-xs"></i>
               </span>
-              <input type="text" id="search-ventilations" oninput="filterVentilations()" placeholder="Rechercher..." 
+              <input type="text" id="search-ventilations" oninput="filterVentilations()" placeholder="Rechercher..."
                 class="w-full pl-9 pr-3 py-2 border border-slate-200 rounded-xl bg-slate-50 text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:bg-white text-xs">
             </div>
           </div>
@@ -342,7 +380,8 @@
           <div class="overflow-x-auto custom-scrollbar border border-slate-100 rounded-xl">
             <table class="w-full text-left border-collapse">
               <thead>
-                <tr class="bg-slate-50 border-b border-slate-100 text-xs font-bold text-slate-500 uppercase tracking-wider">
+                <tr
+                  class="bg-slate-50 border-b border-slate-100 text-xs font-bold text-slate-500 uppercase tracking-wider">
                   <th class="py-4 px-6">Date</th>
                   <th class="py-4 px-6">Apprenant</th>
                   <th class="py-4 px-6">Versement Encaissé</th>
@@ -365,7 +404,8 @@
         <div class="bg-white border border-slate-200 rounded-2xl shadow-sm p-6 space-y-6">
           <div>
             <h3 class="text-lg font-bold text-slate-800">Suivi Global des Campagnes d'Événements</h3>
-            <p class="text-xs text-slate-500 mt-1">Supervision de l'état d'avancement des cotisations exceptionnelles et cas sociaux.</p>
+            <p class="text-xs text-slate-500 mt-1">Supervision de l'état d'avancement des cotisations exceptionnelles et
+              cas sociaux.</p>
           </div>
 
           <!-- Active Campaigns list -->
@@ -384,7 +424,8 @@
             <div class="overflow-x-auto custom-scrollbar border border-slate-100 rounded-xl">
               <table class="w-full text-left border-collapse">
                 <thead>
-                  <tr class="bg-slate-50 border-b border-slate-100 text-xs font-bold text-slate-500 uppercase tracking-wider">
+                  <tr
+                    class="bg-slate-50 border-b border-slate-100 text-xs font-bold text-slate-500 uppercase tracking-wider">
                     <th class="py-4 px-6">Nom</th>
                     <th class="py-4 px-6">Date de Clôture</th>
                     <th class="py-4 px-6">Type</th>
@@ -405,8 +446,10 @@
   </div>
 
   <!-- Audit detail modal mock -->
-  <div id="auditDetailModal" class="fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center hidden p-4 backdrop-blur-sm">
-    <div class="bg-white rounded-2xl w-full max-w-md shadow-2xl overflow-hidden border border-slate-100 transform scale-95 transition-transform duration-300">
+  <div id="auditDetailModal"
+    class="fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center hidden p-4 backdrop-blur-sm">
+    <div
+      class="bg-white rounded-2xl w-full max-w-md shadow-2xl overflow-hidden border border-slate-100 transform scale-95 transition-transform duration-300">
       <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
         <h4 class="font-bold text-base">Rapport de Ventilation N°124</h4>
         <button onclick="closeAuditModal()" class="text-slate-400 hover:text-white transition-colors">
@@ -478,7 +521,7 @@
     function toggleSidebar() {
       const sidebar = document.getElementById('sidebar');
       const overlay = document.getElementById('sidebarOverlay');
-      
+
       if (sidebar.classList.contains('-translate-x-full')) {
         sidebar.classList.remove('-translate-x-full');
         overlay.classList.remove('hidden');
@@ -497,7 +540,7 @@
     function renderStudents() {
       const tbl = document.getElementById('tbl-students');
       tbl.innerHTML = '';
-      
+
       state.students.forEach(s => {
         const badgeColor = s.status === 'À jour' ? 'bg-emerald-50 text-emerald-600 border-emerald-100' : 'bg-rose-50 text-rose-600 border-rose-100';
         tbl.innerHTML += `
@@ -540,7 +583,7 @@
       // Active campaigns cards
       const activeContainer = document.getElementById('active-campaigns-container');
       activeContainer.innerHTML = '';
-      
+
       const activeCamps = state.campaigns.filter(c => c.active);
       activeCamps.forEach(c => {
         const pct = (c.collected / c.target) * 100;
@@ -572,7 +615,7 @@
       // Closed campaigns table
       const tblClosed = document.getElementById('tbl-closed-campaigns');
       tblClosed.innerHTML = '';
-      
+
       const closedCamps = state.campaigns.filter(c => !c.active);
       closedCamps.forEach(c => {
         tblClosed.innerHTML += `
@@ -670,4 +713,5 @@
     }
   </script>
 </body>
+
 </html>

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr" class="h-full bg-slate-50">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,12 +8,14 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
+
   <script>
     tailwind.config = {
       theme: {
@@ -37,47 +40,57 @@
       color: #10B981;
       border-right: 4px solid #10B981;
     }
+
     .custom-scrollbar::-webkit-scrollbar {
       width: 6px;
       height: 6px;
     }
+
     .custom-scrollbar::-webkit-scrollbar-track {
       background: transparent;
     }
+
     .custom-scrollbar::-webkit-scrollbar-thumb {
       background: #CBD5E1;
       border-radius: 4px;
     }
+
     .custom-scrollbar::-webkit-scrollbar-thumb:hover {
       background: #94A3B8;
     }
   </style>
 </head>
+
 <body class="h-full flex overflow-hidden">
 
   <!-- Mobile Sidebar Overlay -->
-  <div id="sidebarOverlay" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/40 z-20 hidden backdrop-blur-sm lg:hidden"></div>
+  <div id="sidebarOverlay" onclick="toggleSidebar()"
+    class="fixed inset-0 bg-slate-900/40 z-20 hidden backdrop-blur-sm lg:hidden"></div>
 
   <!-- Sidebar -->
-  <aside id="sidebar" class="fixed inset-y-0 left-0 w-64 bg-brand-sidebar text-slate-400 flex flex-col z-30 transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-300 ease-in-out border-r border-slate-800">
+  <aside id="sidebar"
+    class="fixed inset-y-0 left-0 w-64 bg-brand-sidebar text-slate-400 flex flex-col z-30 transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-300 ease-in-out border-r border-slate-800">
     <!-- Sidebar Header -->
     <div class="h-16 flex items-center px-6 gap-3 border-b border-slate-800">
       <div class="w-9 h-9 bg-gradient-to-tr from-emerald-500 to-blue-600 rounded-lg flex items-center justify-center">
         <i class="fa-solid fa-vault text-white text-base"></i>
       </div>
       <span class="text-xl font-bold tracking-tight text-white">Coti<span class="text-emerald-400">Pro</span></span>
-      <span class="ml-auto text-[10px] bg-blue-500/10 text-blue-400 border border-blue-500/20 px-1.5 py-0.5 rounded font-extrabold uppercase">Apprenant</span>
+      <span
+        class="ml-auto text-[10px] bg-blue-500/10 text-blue-400 border border-blue-500/20 px-1.5 py-0.5 rounded font-extrabold uppercase">Apprenant</span>
     </div>
 
     <!-- Navigation Menu -->
     <nav class="flex-1 px-4 py-6 space-y-1 overflow-y-auto custom-scrollbar">
-      
-      <button onclick="switchTab('dashboard')" id="btn-dashboard" class="sidebar-link active w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-semibold transition-all duration-150 text-left">
+
+      <button onclick="switchTab('dashboard')" id="btn-dashboard"
+        class="sidebar-link active w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-semibold transition-all duration-150 text-left">
         <i class="fa-solid fa-chart-pie text-lg"></i>
         <span>Mon Avancement</span>
       </button>
 
-      <button onclick="switchTab('history')" id="btn-history" class="sidebar-link w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-semibold transition-all duration-150 text-left">
+      <button onclick="switchTab('history')" id="btn-history"
+        class="sidebar-link w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-semibold transition-all duration-150 text-left">
         <i class="fa-solid fa-receipt text-lg"></i>
         <span>Historique des paiements</span>
       </button>
@@ -89,16 +102,19 @@
       <!-- State Simulation Switcher (For demo) -->
       <div class="p-3 bg-slate-900/60 border border-slate-800 rounded-xl mb-2 text-center">
         <p class="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-2">Simuler un Retard</p>
-        <button onclick="toggleLateSimulation()" id="btn-sim-late" class="w-full py-1.5 px-3 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white rounded-lg text-xs font-bold transition-all border border-slate-700">
+        <button onclick="toggleLateSimulation()" id="btn-sim-late"
+          class="w-full py-1.5 px-3 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white rounded-lg text-xs font-bold transition-all border border-slate-700">
           Activer Retard
         </button>
       </div>
 
-      <div class="flex items-center gap-3 px-4 py-2 text-slate-400 hover:text-white transition-colors cursor-pointer text-sm font-semibold">
+      <div
+        class="flex items-center gap-3 px-4 py-2 text-slate-400 hover:text-white transition-colors cursor-pointer text-sm font-semibold">
         <i class="fa-solid fa-gears text-lg"></i>
         <span>Paramètres</span>
       </div>
-      <a href="index.html" class="flex items-center gap-3 px-4 py-2 text-rose-400 hover:text-rose-300 transition-colors cursor-pointer text-sm font-semibold">
+      <a href="index.html"
+        class="flex items-center gap-3 px-4 py-2 text-rose-400 hover:text-rose-300 transition-colors cursor-pointer text-sm font-semibold">
         <i class="fa-solid fa-right-from-bracket text-lg"></i>
         <span>Déconnexion</span>
       </a>
@@ -120,25 +136,30 @@
 
       <!-- User Panel -->
       <div class="flex items-center gap-4">
-        
+
         <!-- Quick Stats for Apprenant -->
-        <div class="hidden sm:flex items-center gap-3 text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
-          <span>Classe: <strong class="text-slate-800">L2 Info</strong></span>
+        <div
+          class="hidden sm:flex items-center gap-3 text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
+          <span>Classe: <strong class="text-slate-800">Dev Web Mobile</strong></span>
           <span class="text-slate-300">|</span>
           <span>Matricule: <strong class="text-slate-800">APP-2026-0142</strong></span>
         </div>
 
         <!-- Notifications Bell -->
         <div class="relative cursor-pointer group">
-          <div class="w-10 h-10 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-600 transition-colors">
+          <div
+            class="w-10 h-10 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-600 transition-colors">
             <i class="fa-regular fa-bell text-lg"></i>
           </div>
           <!-- Red Indicator -->
-          <span id="notif-badge" class="absolute top-2.5 right-2.5 w-2 h-2 bg-emerald-500 rounded-full border border-white"></span>
-          
+          <span id="notif-badge"
+            class="absolute top-2.5 right-2.5 w-2 h-2 bg-emerald-500 rounded-full border border-white"></span>
+
           <!-- Dropdown alerts mock -->
-          <div class="absolute right-0 mt-2 w-80 bg-white border border-slate-200 rounded-xl shadow-xl py-2 hidden group-hover:block z-50">
-            <div class="px-4 py-2 border-b border-slate-100 font-bold text-xs text-slate-500 uppercase tracking-wider">Alertes</div>
+          <div
+            class="absolute right-0 mt-2 w-80 bg-white border border-slate-200 rounded-xl shadow-xl py-2 hidden group-hover:block z-50">
+            <div class="px-4 py-2 border-b border-slate-100 font-bold text-xs text-slate-500 uppercase tracking-wider">
+              Alertes</div>
             <div class="divide-y divide-slate-100" id="notif-list">
               <!-- Dynamically populated notifications based on status -->
             </div>
@@ -150,10 +171,11 @@
         <!-- Profil Info -->
         <div class="flex items-center gap-3">
           <div class="hidden md:block text-right">
-            <p class="text-xs font-bold text-slate-900">Amadou Diallo</p>
+            <p class="text-xs font-bold text-slate-900">Youssou SALL</p>
             <p class="text-[10px] font-semibold text-blue-500 uppercase">Apprenant</p>
           </div>
-          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=256&h=256" alt="Avatar" class="w-10 h-10 rounded-full border-2 border-blue-500/20 object-cover">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=256&h=256"
+            alt="Avatar" class="w-10 h-10 rounded-full border-2 border-blue-500/20 object-cover">
         </div>
       </div>
     </header>
@@ -163,44 +185,52 @@
 
       <!-- ==================== TAB: DASHBOARD ==================== -->
       <section id="tab-dashboard-content" class="tab-content space-y-8">
-        
+
         <!-- Header Welcome -->
         <div>
           <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Bonjour, Étudiant</h2>
-          <p class="text-sm text-slate-500 mt-1">Voici un résumé de votre situation financière pour l'année en cours.</p>
+          <p class="text-sm text-slate-500 mt-1">Voici un résumé de votre situation financière pour l'année en cours.
+          </p>
         </div>
 
         <!-- Status & Progress Grid -->
         <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
-          
+
           <!-- Account Status Card (L: 2 cols) -->
-          <div id="card-status-container" class="lg:col-span-2 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col justify-between border-t-4 border-t-emerald-500 transition-all duration-300">
+          <div id="card-status-container"
+            class="lg:col-span-2 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col justify-between border-t-4 border-t-emerald-500 transition-all duration-300">
             <div class="flex items-center gap-3">
-              <div id="status-icon-bg" class="w-12 h-12 bg-emerald-500/10 rounded-2xl flex items-center justify-center text-emerald-500">
+              <div id="status-icon-bg"
+                class="w-12 h-12 bg-emerald-500/10 rounded-2xl flex items-center justify-center text-emerald-500">
                 <i id="status-icon" class="fa-solid fa-circle-check text-xl"></i>
               </div>
               <span class="text-sm font-bold text-slate-700 uppercase tracking-wider">Statut du Compte</span>
             </div>
-            
+
             <div class="my-6">
               <h3 id="status-headline" class="text-2xl font-extrabold text-emerald-600">Vous êtes à jour !</h3>
-              <p id="status-subline" class="text-xs text-slate-400 mt-2 leading-relaxed">Aucun retard de paiement n'a été détecté sur votre dossier.</p>
+              <p id="status-subline" class="text-xs text-slate-400 mt-2 leading-relaxed">Aucun retard de paiement n'a
+                été détecté sur votre dossier.</p>
             </div>
 
-            <div class="border-t border-slate-100 pt-4 flex items-center justify-between text-xs text-slate-500 font-semibold">
+            <div
+              class="border-t border-slate-100 pt-4 flex items-center justify-between text-xs text-slate-500 font-semibold">
               <span>Prochaine cotisation hebdomadaire</span>
               <span class="text-slate-800 font-bold" id="status-date-limite">Samedi à 00h00</span>
             </div>
           </div>
 
           <!-- Annual Progress Card (R: 3 cols) -->
-          <div class="lg:col-span-3 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+          <div
+            class="lg:col-span-3 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col justify-between">
             <div class="flex items-center justify-between">
               <div>
                 <h3 class="text-base font-bold text-slate-800">Progression Annuelle</h3>
                 <p class="text-xs text-slate-400 mt-0.5">Avancement global des cotisations</p>
               </div>
-              <span id="badge-pct" class="bg-blue-50 text-blue-600 border border-blue-100 font-extrabold text-xs px-3 py-1 rounded-full">80% Payé</span>
+              <span id="badge-pct"
+                class="bg-blue-50 text-blue-600 border border-blue-100 font-extrabold text-xs px-3 py-1 rounded-full">80%
+                Payé</span>
             </div>
 
             <!-- Weeks block grid representation -->
@@ -219,11 +249,13 @@
             <div class="grid grid-cols-2 gap-4 border-t border-slate-100 pt-4 text-xs font-semibold">
               <div>
                 <span class="text-slate-400">Total versé:</span>
-                <strong id="progression-total-verse" class="text-emerald-600 block text-base font-extrabold mt-0.5">150 000 CFA</strong>
+                <strong id="progression-total-verse" class="text-emerald-600 block text-base font-extrabold mt-0.5">150
+                  000 CFA</strong>
               </div>
               <div>
                 <span class="text-slate-400">Reste dû:</span>
-                <strong id="progression-total-du" class="text-slate-400 block text-base font-extrabold mt-0.5">0 CFA</strong>
+                <strong id="progression-total-du" class="text-slate-400 block text-base font-extrabold mt-0.5">0
+                  CFA</strong>
               </div>
             </div>
 
@@ -238,7 +270,8 @@
           <div class="overflow-x-auto custom-scrollbar border border-slate-100 rounded-xl">
             <table class="w-full text-left border-collapse">
               <thead>
-                <tr class="bg-slate-50 border-b border-slate-100 text-xs font-bold text-slate-500 uppercase tracking-wider">
+                <tr
+                  class="bg-slate-50 border-b border-slate-100 text-xs font-bold text-slate-500 uppercase tracking-wider">
                   <th class="py-4 px-6">Semaine / Événement</th>
                   <th class="py-4 px-6">Date Limite</th>
                   <th class="py-4 px-6">Montant Prévu</th>
@@ -267,7 +300,7 @@
               <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
                 <i class="fa-solid fa-magnifying-glass text-xs"></i>
               </span>
-              <input type="text" id="search-history" oninput="filterHistory()" placeholder="Filtrer l'historique..." 
+              <input type="text" id="search-history" oninput="filterHistory()" placeholder="Filtrer l'historique..."
                 class="w-full pl-9 pr-3 py-2 border border-slate-200 rounded-xl bg-slate-50 text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white text-xs">
             </div>
           </div>
@@ -275,7 +308,8 @@
           <div class="overflow-x-auto custom-scrollbar border border-slate-100 rounded-xl">
             <table class="w-full text-left border-collapse">
               <thead>
-                <tr class="bg-slate-50 border-b border-slate-100 text-xs font-bold text-slate-500 uppercase tracking-wider">
+                <tr
+                  class="bg-slate-50 border-b border-slate-100 text-xs font-bold text-slate-500 uppercase tracking-wider">
                   <th class="py-4 px-6">N° Reçu</th>
                   <th class="py-4 px-6">Événement / Semaine</th>
                   <th class="py-4 px-6">Date de Paiement</th>
@@ -296,10 +330,13 @@
   </div>
 
   <!-- Reçu Modal -->
-  <div id="receiptModal" class="fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center hidden p-4 backdrop-blur-sm">
-    <div class="bg-white rounded-2xl w-full max-w-sm shadow-2xl overflow-hidden border border-slate-100 transform scale-95 transition-transform duration-300">
+  <div id="receiptModal"
+    class="fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center hidden p-4 backdrop-blur-sm">
+    <div
+      class="bg-white rounded-2xl w-full max-w-sm shadow-2xl overflow-hidden border border-slate-100 transform scale-95 transition-transform duration-300">
       <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
-        <h4 class="font-bold text-base"><i class="fa-solid fa-receipt text-emerald-400 mr-2"></i>Justificatif de Paiement</h4>
+        <h4 class="font-bold text-base"><i class="fa-solid fa-receipt text-emerald-400 mr-2"></i>Justificatif de
+          Paiement</h4>
         <button onclick="closeReceiptModal()" class="text-slate-400 hover:text-white transition-colors">
           <i class="fa-solid fa-xmark text-lg"></i>
         </button>
@@ -355,7 +392,7 @@
     function toggleSidebar() {
       const sidebar = document.getElementById('sidebar');
       const overlay = document.getElementById('sidebarOverlay');
-      
+
       if (sidebar.classList.contains('-translate-x-full')) {
         sidebar.classList.remove('-translate-x-full');
         overlay.classList.remove('hidden');
@@ -372,7 +409,7 @@
     // Toggle simulation state between up-to-date and late payment
     function toggleLateSimulation() {
       state.isLate = !state.isLate;
-      
+
       const btn = document.getElementById('btn-sim-late');
       if (state.isLate) {
         btn.innerText = 'Désactiver Retard';
@@ -385,7 +422,7 @@
         btn.classList.replace('text-rose-400', 'text-slate-300');
         btn.classList.replace('border-rose-500/30', 'border-slate-700');
       }
-      
+
       renderDashboard();
     }
 
@@ -532,7 +569,7 @@
       container.innerHTML = '';
 
       // We render a grid representing weeks (simplified to 10 blocks)
-      
+
       // Render green blocks
       for (let i = 0; i < greenCount; i++) {
         container.innerHTML += `
@@ -593,7 +630,7 @@
     function filterHistory() {
       const query = document.getElementById('search-history').value.toLowerCase();
       const rows = document.querySelectorAll('#tbl-full-history tr');
-      
+
       rows.forEach(row => {
         const text = row.innerText.toLowerCase();
         if (text.includes(query)) {
@@ -663,4 +700,5 @@
     }
   </script>
 </body>
+
 </html>
