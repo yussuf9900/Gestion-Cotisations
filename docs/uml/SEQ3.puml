@@ -1,0 +1,53 @@
+@startuml
+autonumber
+skinparam monochrome true
+skinparam shadowing false
+
+actor "Tâche Planifiée\n(CRON)" as SYS
+control "Front\nController" as FC
+control "Anniversaire\nController" as CA
+entity "Modèle\nUtilisateur" as MU
+entity "Modèle\nCampagne" as MC
+entity "Service\nNotification" as SN
+database "Tableaux\nGlobaux" as DB
+
+SYS -> FC : CLI http://localhost:8000?controller=Anniversaire&action=traiterMensuel
+FC -> CA : executer_action("traiterMensuel", $_GET)
+
+CA -> CA : $jourActuel = date('j')
+CA -> CA : $totalJoursMois = date('t')
+CA -> CA : $estDerniereSemaine = ($totalJoursMois - $jourActuel) <= 7
+
+alt $estDerniereSemaine == true
+    CA -> MU : recuperer_natifs_mois_courant()
+    MU -> DB : array_filter($_SESSION['utilisateurs'], match_mois_naissance)
+    DB --> MU : return $listeNatifs
+    MU --> CA : return $listeNatifs
+    
+    loop count($listeNatifs)
+        CA -> CA : $apprenant = current($listeNatifs)
+        CA -> MC : instancier_campagne_anniversaire($apprenant['id'])
+        MC -> MC : $dateDebut = date("Y-m-d")
+        MC -> MC : $dateFin = date('Y-m-d', strtotime('+7 days'))
+        
+        MC -> DB : array_push($_SESSION['campagnes'], ["id"=>uniqid(), "type"=>"Anniversaire", "idCible"=>$apprenant['id'], "debut"=>$dateDebut, "fin"=>$dateFin, "statut"=>"Ouverte"])
+        DB --> MC : true
+        MC --> CA : return true
+        
+        CA -> SN : notifier_groupe_anniversaire($apprenant)
+        SN -> DB : array_column($_SESSION['utilisateurs'], 'telephone')
+        DB --> SN : return $contacts
+        
+        loop count($contacts)
+            SN -> SN : passerelle_sms($telephone, "Campagne Anniversaire lancée pour " . $apprenant['nomPrenom'])
+        end
+        SN --> CA : true
+        CA -> CA : next($listeNatifs)
+    end
+    CA -> FC : return_status("Traitement terminé avec succès")
+else $estDerniereSemaine == false
+    CA -> FC : return_status("Annulé : Pas encore dans la dernière semaine")
+end
+
+FC --> SYS : Fin d'exécution (Code 0)
+@enduml

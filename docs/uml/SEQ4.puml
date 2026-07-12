@@ -1,0 +1,51 @@
+@startuml
+autonumber
+skinparam monochrome true
+skinparam shadowing false
+
+actor "Gérant" as G
+boundary "Vue\nTableau Bord" as V
+control "Front\nController" as FC
+control "Notification\nController" as CN
+entity "Modèle\nSemaine" as MS
+entity "Service\nNotification" as SN
+database "Tableaux\nGlobaux" as DB
+
+== Étape A : Demande d'analyse des retards ==
+G -> V : Clique sur "Analyser les anomalies"
+V -> FC : GET http://localhost:8000?controller=Notification&action=analyserRetards
+FC -> CN : executer_action("analyserRetards", $_GET)
+
+CN -> MS : extraire_semaines_echues_non_soldees()
+MS -> DB : array_filter($_SESSION['semaines_hebdo'], dateLimite < date("Y-m-d") && statut != "Payé")
+DB --> MS : return $anomaliesRecuperees
+MS --> CN : return $anomaliesRecuperees
+
+CN -> CN : $listeNoire = consolider_dettes_par_apprenant($anomaliesRecuperees)
+CN -> V : charger_vue("vue_liste_retards.php", $listeNoire)
+V --> G : Affiche la liste des apprenants en retard avec le montant total dû
+
+== Étape B : Confirmation de l'envoi des relances ==
+G -> V : Clique sur "Envoyer toutes les relances SMS"
+V -> FC : POST http://localhost:8000?controller=Notification&action=envoyerRelances
+FC -> CN : executer_action("envoyerRelances", $_POST)
+
+loop count($listeNoire)
+    CN -> CN : $ligneRetard = current($listeNoire)
+    CN -> SN : emettre_relance_sms($ligneRetard['idApprenant'], $ligneRetard['totalDette'])
+    
+    SN -> DB : $_SESSION['utilisateurs'][$idApprenant]
+    DB --> SN : return $coordonneesApprenant
+    
+    SN -> SN : envoyer_sms_externe($coordonneesApprenant['telephone'], "Rappel: Vous avez un retard de paiement de " . $totalDette . " CFA pour vos cotisations.")
+    
+    SN -> DB : array_push($_SESSION['logs_notifications'], ["date"=>now(), "idUtilisateur"=>$idApprenant, "type"=>"Relance"])
+    DB --> SN : true
+    SN --> CN : true
+    CN -> CN : next($listeNoire)
+end
+
+CN -> FC : redirect("http://localhost:8000?controller=Notification&action=analyserRetards&statut=relance_ok")
+FC -> V : charger_vue_liste_avec_notification()
+V --> G : Affiche le tableau de bord indiquant "Relances expédiées avec succès"
+@enduml

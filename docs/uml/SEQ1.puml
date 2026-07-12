@@ -1,0 +1,61 @@
+@startuml
+autonumber
+skinparam monochrome true
+skinparam shadowing false
+
+actor "Gérant" as G
+boundary "Vue\nInterface" as V
+control "Front\nController" as FC
+control "Campagne\nController" as CC
+entity "Modèle\nCampagne" as MC
+entity "Service\nNotification" as SN
+database "Tableaux\nGlobaux" as DB
+
+== Étape A : Demande et affichage du Formulaire ==
+G -> V : Clique sur le bouton "Nouvel Événement Décès"
+V -> FC : GET http://localhost:8000?controller=Campagne&action=create
+FC -> CC : executer_action("create", $_GET)
+CC -> DB : array_filter($_SESSION['utilisateurs'], role="Apprenant")
+DB --> CC : return $listeApprenants
+CC -> V : charger_vue("vue_creer_campagne.php", $listeApprenants)
+V --> G : Présente le formulaire avec la liste déroulante des apprenants
+
+== Étape B : Soumission et application des Règles de Gestion ==
+G -> V : Sélectionne l'apprenant qui a un décès et clique sur "Valider"
+V -> FC : POST http://localhost:8000?controller=Campagne&action=store
+FC -> CC : executer_action("store", $_POST)
+
+CC -> MC : verifier_doublon_campagne($_POST['idApprenant'])
+MC -> DB : array_filter($_SESSION['campagnes'], idApprenant, statut="Ouverte")
+DB --> MC : return $campagnesActives
+MC --> CC : return $estValide (True si aucun doublon actif)
+
+alt $estValide == true
+    CC -> MC : generer_campagne_deces($_POST['idApprenant'])
+    MC -> MC : $dateDebut = date("Y-m-d")
+    MC -> MC : $dateFin = date('Y-m-d', strtotime('+7 days'))
+    MC -> MC : $montantFixe = 0.00
+    MC -> MC : $campagne = ["id"=>uniqid(), "type"=>"Décès", "idCible"=>idApprenant, "debut"=>$dateDebut, "fin"=>$dateFin, "montant"=>$montantFixe, "statut"=>"Ouverte"]
+    
+    MC -> DB : array_push($_SESSION['campagnes'], $campagne)
+    DB --> MC : return true
+    MC --> CC : return $campagne
+    
+    == Étape C : Déclenchement des Notifications ==
+    CC -> SN : notifier_creation_evenement($campagne)
+    SN -> DB : array_column($_SESSION['utilisateurs'], 'telephone')
+    DB --> SN : return $listeSms
+    
+    loop count($listeSms)
+        SN -> SN : envoyer_sms_externe($telephone, "Urgence Décès: Participation libre ouverte pour 7 jours.")
+    end
+    SN --> CC : return true
+    
+    CC -> FC : redirect("http://localhost:8000?controller=Campagne&action=index&msg=success")
+else $estValide == false
+    CC -> FC : redirect("http://localhost:8000?controller=Campagne&action=create&error=deja_actif")
+end
+
+FC -> V : charger_vue_finale()
+V --> G : Rafraîchissement de l'écran avec retour visuel
+@enduml

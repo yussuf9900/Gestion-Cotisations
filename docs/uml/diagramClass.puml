@@ -1,0 +1,68 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+
+class Utilisateur <<Tableau Associatif>> {
+  - id : int
+  - matricule : String
+  - nomPrenom : String
+  - telephone : String
+  - motDePasse : String
+  - statut : String
+}
+
+class Apprenant <<Tableau Associatif>> {
+  - passifInitial : float
+}
+
+class Gerant <<Tableau Associatif>> {
+  - niveauAcces : int
+}
+
+class Coach <<Tableau Associatif>> {
+  - departementSupervision : String
+}
+
+class SemaineHebdo <<Tableau Associatif>> {
+  - id : int
+  - numeroSemaine : int
+  - dateDebut : DateTime
+  - dateFin : DateTime
+  - montantAttendu : float
+  - statutGlobal : String
+}
+
+class CampagnePonctuelle <<Tableau Associatif>> {
+  - id : int
+  - typeEvenement : String
+  - dateDebut : DateTime
+  - dateFin : DateTime
+  - statut : String
+}
+
+class PaiementGlobal <<Tableau Associatif>> {
+  - id : int
+  - idUtilisateur : int
+  - montantGlobalVerse : float
+  - datePaiement : DateTime
+  - modeSaisie : String
+}
+
+class VentilationLigne <<Tableau Associatif>> {
+  - id : int
+  - idPaiement : int
+  - typeCible : String
+  - idCible : int
+  - montantAlloue : float
+}
+
+Utilisateur <|-- Apprenant
+Apprenant <|-- Gerant
+Utilisateur <|-- Coach
+
+Apprenant "1" -- "*" PaiementGlobal : "effectue"
+PaiementGlobal "1" -- "1..*" VentilationLigne : "se décompose en"
+VentilationLigne "*" -- "1" SemaineHebdo : "couvre"
+VentilationLigne "*" -- "1" CampagnePonctuelle : "couvre"
+
+@enduml

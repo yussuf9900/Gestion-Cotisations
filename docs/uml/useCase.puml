@@ -1,0 +1,43 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam monochrome true
+skinparam shadowing false
+
+actor "Apprenant" as A
+actor "Gérant" as G
+actor "Coach Superviseur" as C
+
+package "Système de Gestion des Cotisations" {
+  
+  usecase "S'authentifier" as UC_Auth
+  
+  usecase "Consulter historique et avancement" as UC_Avancement
+  
+  usecase "Saisir un versement manuel" as UC_Saisie
+  usecase "Ventiler automatiquement sur les semaines impayées" as UC_Ventilation
+  
+  usecase "Gérer les inscriptions" as UC_Inscr
+  usecase "Créer campagne ponctuelle (Décès/Anniversaire)" as UC_Campagne
+  usecase "Définir montant fixe hebdomadaire" as UC_Hebdo
+  
+  usecase "Consulter tableaux de bord et statistiques" as UC_Bord
+}
+
+A --> UC_Auth
+G --> UC_Auth
+C --> UC_Auth
+
+A --> UC_Avancement
+
+G --> UC_Saisie
+UC_Saisie ..> UC_Ventilation : <<include>>
+
+G --> UC_Inscr
+G --> UC_Campagne
+G --> UC_Hebdo
+G --> UC_Bord
+
+C --> UC_Bord
+
+@enduml

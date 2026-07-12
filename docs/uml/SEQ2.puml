@@ -1,0 +1,65 @@
+@startuml
+autonumber
+skinparam monochrome true
+skinparam shadowing false
+
+actor "Gérant" as G
+boundary "Vue\nInterface" as V
+control "Front\nController" as FC
+control "Paiement\nController" as CP
+entity "Service\nVentilation" as SV
+entity "Modèle\nSemaine" as MS
+database "Tableaux\nGlobaux" as DB
+
+== Étape A : Demande et affichage du Formulaire de Saisie ==
+G -> V : Clique sur "Saisir Versement" pour un apprenant spécifique
+V -> FC : GET http://localhost:8000?controller=Paiement&action=create&idApprenant=12
+FC -> CP : executer_action("create", $_GET)
+CP -> DB : $_SESSION['utilisateurs'][12]
+DB --> CP : return $donneesApprenant
+CP -> V : charger_vue("vue_saisie_paiement.php", $donneesApprenant)
+V --> G : Affiche le formulaire de saisie pré-rempli au nom de l'apprenant
+
+== Étape B : Soumission et algorithme de Ventilation ==
+G -> V : Saisit le montant (ex: 15000 CFA) et valide
+V -> FC : POST http://localhost:8000?controller=Paiement&action=store
+FC -> CP : executer_action("store", $_POST)
+
+CP -> SV : initialiser_ventilation($_POST['idApprenant'], $_POST['montant'])
+SV -> DB : array_push($_SESSION['paiements_globaux'], ["id"=>uniqid(), "idApprenant"=>12, "montant"=>15000, "date"=>now])
+DB --> SV : return $idPaiementGlobal
+
+SV -> MS : obtenir_semaines_non_soldees(12)
+MS -> DB : array_filter($_SESSION['semaines_hebdo'], condition_non_paye)
+DB --> MS : return $semainesOuvertes
+MS -> MS : usort($semainesOuvertes, 'comparer_dates_chronologiques')
+MS --> SV : return $semainesTriees
+
+SV -> SV : $resteAVentiler = 15000
+
+loop $resteAVentiler > 0 && count($semainesTriees) > 0
+    SV -> SV : $semaineCourante = array_shift($semainesTriees)
+    SV -> SV : $detteSemaine = $semaineCourante['montantAttendu'] - $semaineCourante['montantAlloue']
+    
+    alt $resteAVentiler >= $detteSemaine
+        SV -> SV : $alloué = $detteSemaine
+        SV -> SV : $resteAVentiler = $resteAVentiler - $detteSemaine
+        SV -> MS : modifier_statut_semaine($semaineCourante['id'], "Payé")
+        MS -> DB : $_SESSION['semaines_hebdo'][$index]['statut'] = "Payé"
+        DB --> MS : true
+    else $resteAVentiler < $detteSemaine
+        SV -> SV : $alloué = $resteAVentiler
+        SV -> SV : $resteAVentiler = 0
+        SV -> MS : modifier_statut_semaine($semaineCourante['id'], "Partiel")
+        MS -> DB : $_SESSION['semaines_hebdo'][$index]['statut'] = "Partiel"
+        DB --> MS : true
+    end
+    
+    SV -> DB : array_push($_SESSION['ventilation_lignes'], ["id"=>uniqid(), "idPaiement"=>$idPaiementGlobal, "type"=>"Hebdo", "idCible"=>$semaineCourante['id'], "montant"=>$alloué])
+end
+
+SV --> CP : return true
+CP -> FC : redirect("http://localhost:8000?controller=Paiement&action=index")
+FC -> V : charger_vue_liste()
+V --> G : Affiche le tableau mis à jour avec les nouveaux soldes calculés
+@enduml
