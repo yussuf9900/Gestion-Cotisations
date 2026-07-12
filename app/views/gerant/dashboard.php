@@ -479,12 +479,13 @@
       </div>
       <div>
         <label for="new-student-class" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Classe</label>
-        <select name="class" id="new-student-class" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl bg-slate-50 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
-          <option value="3ème A">3ème A</option>
-          <option value="4ème C">4ème C</option>
-          <option value="6ème B">6ème B</option>
-          <option value="L2 Info">L2 Info</option>
-        </select>
+        <input type="text" name="class" id="new-student-class" readonly value="Dev Web Mobile"
+          class="w-full px-3 py-2.5 border border-slate-200 rounded-xl bg-slate-100 text-slate-500 text-sm focus:outline-none cursor-not-allowed">
+      </div>
+      <div>
+        <label for="new-student-password" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Mot de passe de connexion</label>
+        <input type="password" name="password" id="new-student-password" required placeholder="Ex: apprenant123"
+          class="w-full px-3 py-2.5 border border-slate-200 rounded-xl bg-slate-50 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
       </div>
       <div class="flex justify-end gap-3 pt-4 border-t border-slate-100">
         <button type="button" onclick="closeAddStudentModal()" class="px-4 py-2 border border-slate-200 text-slate-600 rounded-xl text-xs font-bold hover:bg-slate-50 transition-colors">Annuler</button>
