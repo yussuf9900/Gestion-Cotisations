@@ -15,7 +15,7 @@ function init_session_data(): void {
             'password' => password_hash('gerant123', PASSWORD_DEFAULT)
         ],
         'COA-2026-0002' => [
-            'name' => 'Dr. Abdoulaye Diallo',
+            'name' => 'Baila Birane Wane',
             'matricule' => 'COA-2026-0002',
             'role' => 'coach',
             'password' => password_hash('coach123', PASSWORD_DEFAULT)
@@ -47,7 +47,7 @@ function init_session_data(): void {
             'id' => 1,
             'name' => 'Amadou Diallo',
             'matricule' => 'APP-2026-0142',
-            'class' => 'L2 Info',
+            'class' => 'Dev Web Mobile',
             'paid' => 150000,
             'due' => 0,
             'status' => 'À jour',
@@ -60,7 +60,7 @@ function init_session_data(): void {
             'id' => 2,
             'name' => 'Fatou Ba',
             'matricule' => 'APP-2026-0188',
-            'class' => 'L2 Info',
+            'class' => 'Dev Web Mobile',
             'paid' => 50000,
             'due' => 100000,
             'status' => 'En retard',
@@ -74,7 +74,7 @@ function init_session_data(): void {
             'id' => 3,
             'name' => 'Cheikh Ndiaye',
             'matricule' => 'APP-2026-0201',
-            'class' => 'L2 Info',
+            'class' => 'Dev Web Mobile',
             'paid' => 150000,
             'due' => 0,
             'status' => 'À jour',
