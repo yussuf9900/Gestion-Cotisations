@@ -264,7 +264,7 @@
     const content = document.getElementById('receipt-modal-content');
     content.innerHTML = `
       <div class="text-center pb-4 border-b border-dashed border-slate-200">
-        <p class="text-xs text-slate-400">CotiPro - Classe L2 Info</p>
+        <p class="text-xs text-slate-400">CotiPro - Classe Dev Web Mobile</p>
         <h5 class="text-lg font-extrabold text-slate-900 mt-1">REÇU DE PAIEMENT</h5>
         <span class="text-xs font-bold text-slate-500">REC-2026-0${item.id}</span>
       </div>

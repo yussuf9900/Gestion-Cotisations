@@ -125,7 +125,7 @@
     <h3 class="text-base font-bold text-slate-800">Alertes Financières (Audit en cours)</h3>
     <div class="divide-y divide-slate-100">
       <div class="py-3 flex justify-between items-center text-xs">
-        <span class="font-bold text-slate-800"><i class="fa-solid fa-circle-exclamation text-rose-500 mr-2"></i>Retards non acquittés - Classe L2 Info</span>
+        <span class="font-bold text-slate-800"><i class="fa-solid fa-circle-exclamation text-rose-500 mr-2"></i>Retards non acquittés - Classe Dev Web Mobile</span>
         <span class="text-slate-400">Total : <?= count(array_filter($students, function($s){ return $s['status'] === 'En retard'; })) ?> apprenants</span>
       </div>
       <div class="py-3 flex justify-between items-center text-xs">
