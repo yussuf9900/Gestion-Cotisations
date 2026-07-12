@@ -37,13 +37,15 @@ function gerant_create_student(): void {
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $name = trim($_POST['name'] ?? '');
         $matricule = trim($_POST['matricule'] ?? '');
-        $class = $_POST['class'] ?? '';
+        $password = $_POST['password'] ?? '';
+        $class = 'Dev Web Mobile'; // Classe unique imposée
 
         if (!empty($name) && !empty($matricule)) {
             create_student([
                 'name' => $name,
                 'matricule' => $matricule,
-                'class' => $class
+                'class' => $class,
+                'password' => $password
             ]);
         }
     }
