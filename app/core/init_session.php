@@ -15,7 +15,7 @@ function init_session_data(): void {
             'password' => password_hash('gerant123', PASSWORD_DEFAULT)
         ],
         'COA-2026-0002' => [
-            'name' => 'Baila Birane Wane',
+            'name' => 'Birane Baila Wane',
             'matricule' => 'COA-2026-0002',
             'role' => 'coach',
             'password' => password_hash('coach123', PASSWORD_DEFAULT)
